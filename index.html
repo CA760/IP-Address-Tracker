@@ -1,34 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
-
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
   <title>Frontend Mentor | IP Address Tracker</title>
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
+  <!-- Google Fonts: Rubik -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <script type="module" src="/src/main.ts" defer></script>
 </head>
 <body>
+  <header class="hero">
+    <h1 class="hero__title">IP Address Tracker</h1>
 
-  IP Address Tracker
+    <form id="search-form" class="search-form" novalidate>
+      <label for="search-input" class="sr-only">Search for any IP address or domain</label>
+      <input
+        type="text"
+        id="search-input"
+        class="search-form__input"
+        placeholder="Search for any IP address or domain"
+        aria-describedby="error-message"
+        autocomplete="off"
+      />
+      <button type="submit" class="search-form__button" aria-label="Search IP or domain">
+        <img src="./images/icon-arrow.svg" alt="" />
+      </button>
+    </form>
+    <p id="error-message" class="error-message" role="alert" aria-live="polite"></p>
+  </header>
 
-  Search for any IP address or domain
+  <main class="main-content">
+    <section class="info-card" aria-label="IP Address Details" aria-live="polite">
+      <div class="info-card__item">
+        <h2 class="info-card__label">IP Address</h2>
+        <p id="ip-display" class="info-card__value">Loading...</p>
+      </div>
 
-  IP Address
-  Location
-  Timezone
-    UTC <!-- add offset value dynamically using the API -->
-  ISP
-  
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+      <div class="info-card__divider" aria-hidden="true"></div>
+
+      <div class="info-card__item">
+        <h2 class="info-card__label">Location</h2>
+        <p id="location-display" class="info-card__value">-</p>
+      </div>
+
+      <div class="info-card__divider" aria-hidden="true"></div>
+
+      <div class="info-card__item">
+        <h2 class="info-card__label">Timezone</h2>
+        <p id="timezone-display" class="info-card__value">-</p>
+      </div>
+
+      <div class="info-card__divider" aria-hidden="true"></div>
+
+      <div class="info-card__item">
+        <h2 class="info-card__label">ISP</h2>
+        <p id="isp-display" class="info-card__value">-</p>
+      </div>
+    </section>
+
+    <div id="map" class="map-container" aria-label="Interactive Location Map"></div>
+  </main>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener noreferrer">Frontend Mentor</a>. 
     Coded by <a href="#">Your Name Here</a>.
-  </div>
+  </footer>
+
+  
 </body>
 </html>
