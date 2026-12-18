@@ -1,5 +1,3 @@
-export type QueryType = 'ip' | 'domain' | 'invalid';
-
 export interface IpifyLocation {
   country: string;
   region: string;
