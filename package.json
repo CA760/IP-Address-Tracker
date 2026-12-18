@@ -1,29 +1,19 @@
 {
   "name": "ip-address-tracker",
   "version": "1.0.0",
-  "description": "![Design preview for the IP address tracker coding challenge](./design/desktop-preview.jpg)",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/CA760/IP-Address-Tracker.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "private": true,
   "type": "module",
-  "bugs": {
-    "url": "https://github.com/CA760/IP-Address-Tracker/issues"
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
   },
-  "homepage": "https://github.com/CA760/IP-Address-Tracker#readme",
   "dependencies": {
-    "leaflet": "^1.9.4"
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.12",
-    "tsx": "^4.23.16",
-    "typescript": "^7.0.2"
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/leaflet": "^1.9.16",
+    "leaflet": "^1.9.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
   }
 }

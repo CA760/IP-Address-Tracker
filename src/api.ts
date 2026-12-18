@@ -1,7 +1,8 @@
 import type { IpifyResponse, QueryType } from './types';
 
 const API_KEY = import.meta.env.VITE_IPIFY_API_KEY as string | undefined;
-const API_BASE_URL = 'https://ipify.org';
+const API_BASE_URL = 'https://geo.ipify.org/api/v2/country,city';
+
 
 export function extractHostname(rawInput: string): string {
   const trimmed = rawInput.trim();
