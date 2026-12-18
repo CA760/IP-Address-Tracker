@@ -33,10 +33,10 @@ A responsive web application that detects a user's IP address on initial load an
 
 ### Project Structure
 
+```text
 ip-address-tracker/
 │
 ├── design/
-│
 ├── src/
 │   ├── images/
 │   ├── api.ts
@@ -54,6 +54,8 @@ ip-address-tracker/
 ├── README.md
 ├── tsconfig.json
 └── vite.config.ts
+```
+
 
 ### Setup & Installation
 
