@@ -36,6 +36,7 @@ A responsive web application that detects a user's IP address on initial load an
 ip-address-tracker/
 │
 ├── design/
+│
 ├── src/
 │   ├── images/
 │   ├── api.ts
@@ -45,7 +46,7 @@ ip-address-tracker/
 │   ├── types.ts
 │   └── vite-env.d.ts
 │
-├── .env          ← ADD YOUR API KEY HERE
+├── .env
 ├── .env.example
 ├── .gitignore
 ├── index.html
@@ -53,7 +54,6 @@ ip-address-tracker/
 ├── README.md
 ├── tsconfig.json
 └── vite.config.ts
-
 
 ### Setup & Installation
 
