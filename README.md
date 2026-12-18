@@ -34,29 +34,25 @@ A responsive web application that detects a user's IP address on initial load an
 ### Project Structure
 
 ip-address-tracker/
-├── design/                     # Reference design mockups (desktop & mobile)
+│
+├── design/
 ├── src/
-│   ├── images/                 # App icons and responsive header backgrounds
-│   │   ├── favicon-32x32.png
-│   │   ├── icon-arrow.svg
-│   │   ├── icon-location.svg
-│   │   ├── pattern-bg-desktop.png
-│   │   └── pattern-bg-mobile.png
-│   ├── api.ts                  # IPify API client & regex-free input validation
-│   ├── main.ts                 # DOM event listeners & UI state rendering
-│   ├── map.ts                  # LeafletJS map initialization & marker updates
-│   ├── style.css               # Tailwind CSS v4 import & custom theme tokens
-│   ├── types.ts                # TypeScript interfaces for IPify responses
-│   └── vite-env.d.ts           # Vite client & static asset type declarations
-├── .env                        # Local environment variables (ignored by Git)
-├── .env.example                # Environment variable template
-├── .gitignore                  # Ignored files and folders
-├── index.html                  # HTML entry point
-├── package.json                # Dependencies and npm scripts
-├── README.md                   # Project documentation
-├── tsconfig.json               # TypeScript compiler options
-└── vite.config.ts              # Vite bundler & Tailwind plugin configuration
-
+│   ├── images/
+│   ├── api.ts
+│   ├── main.ts
+│   ├── map.ts
+│   ├── style.css
+│   ├── types.ts
+│   └── vite-env.d.ts
+│
+├── .env          ← ADD YOUR API KEY HERE
+├── .env.example
+├── .gitignore
+├── index.html
+├── package.json
+├── README.md
+├── tsconfig.json
+└── vite.config.ts
 
 
 ### Setup & Installation
@@ -125,6 +121,7 @@ npm run preview
 
 # Project Reflection
 
-Building the IP Address Tracker challenged me to integrate two external services—the IPify Geolocation API and LeafletJS—into a responsive, type-safe web application using TypeScript, Vite, and Tailwind CSS. I approached the project by separating concerns into dedicated TypeScript modules (api.ts, map.ts, types.ts, and main.ts) so that network requests, map rendering, and DOM updates remained independent and maintainable.
-Several technical challenges emerged during development. First, configuring TypeScript for Vite required aligning tsconfig.json with "moduleResolution": "bundler" and adding custom module declarations in vite-env.d.ts so static SVG and PNG assets could be imported cleanly as ES modules. Second, validating IPv4 addresses, IPv6 addresses, and domain names without relying on complex regular expressions required careful edge-case handling. I solved this by combining the native URL constructor to strip protocols and paths with deterministic string-splitting and ASCII character-code checks (charCodeAt). Finally, browser ad blockers initially blocked requests to geo.ipify.org during local testing, and the overlapping summary card obscured the Leaflet map pin on smaller screens. Diagnosing network requests in DevTools resolved the blocking issue, while adding a slight latitude offset on mobile viewports kept the location marker visible beneath the floating card.
-For future improvements, I would introduce a lightweight serverless proxy endpoint (/api/ip) on Netlify or Vercel to keep the IPify API key completely hidden from client-side bundles in production, add loading indicators during network requests, and write unit tests with Vitest for the input validation helpers.
+Building the IP Address Tracker was an intensive exercise in relearning and connecting core front-end technologies—HTML, CSS, Tailwind CSS, JavaScript, and TypeScript—while integrating two external APIs (IPify and LeafletJS). Rebuilding my foundation meant moving from basic static markup and vanilla JavaScript DOM manipulation to a modular, strictly typed Vite workflow with Tailwind CSS v4 utilities. Structuring the project into separate TypeScript modules (api.ts, map.ts, types.ts, and main.ts) helped reinforce clean separation of concerns, while writing regex-free IPv4, IPv6, and domain validators strengthened my command of native JavaScript string parsing and the URL API.
+Several technical and deployment challenges stood out during the process. Aligning TypeScript's tsconfig.json ("moduleResolution": "bundler") with Vite's asset bundling and Tailwind v4 configuration required careful debugging. On the UI side, positioning the floating details card across the header and map boundary without covering the Leaflet marker on mobile screens required responsive Tailwind adjustments and a latitude camera offset.
+Deploying the project to GitHub Pages and Netlify proved especially challenging. GitHub Pages required configuring a custom Vite base subpath and managing a separate gh-pages build branch, while Netlify initially failed builds because its secrets scanner flagged VITE_IPIFY_API_KEY inside the compiled client bundle. Overcoming these hurdles taught me how static bundlers handle environment variables in production and how to secure API keys behind a serverless proxy function (/api/ip).
+For future improvements, I would add loading spinners during API requests, expand unit testing for the input validation functions, and refine keyboard accessibility across the map controls.
