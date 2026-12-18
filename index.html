@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./src/assets/images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./src/images/favicon-32x32.png" />
   <title>Frontend Mentor | IP Address Tracker</title>
 
   <!-- Google Fonts: Rubik (400, 500, 700) -->
@@ -16,65 +16,111 @@
 
   <script type="module" src="/src/main.ts"></script>
 </head>
-<body>
-  <header class="hero">
-    <h1 class="hero__title">IP Address Tracker</h1>
+<body class="font-sans text-very-dark-gray min-h-screen flex flex-col overflow-x-hidden">
+  <header
+    class="relative z-10 min-h-[300px] md:min-h-[280px] bg-[url('./images/pattern-bg-mobile.png')] md:bg-[url('./images/pattern-bg-desktop.png')] bg-cover bg-center bg-no-repeat pt-[1.65rem] md:pt-8 px-6 text-center"
+  >
+    <h1 class="text-white text-[1.625rem] md:text-[2rem] font-medium tracking-[-0.02em] mb-7">
+      IP Address Tracker
+    </h1>
 
-    <form id="search-form" class="search-form" novalidate>
+    <form
+      id="search-form"
+      class="flex max-w-[555px] mx-auto rounded-[15px] overflow-hidden shadow-[0_15px_30px_rgba(0,0,0,0.15)]"
+      novalidate
+    >
       <label for="search-input" class="sr-only">Search for any IP address or domain</label>
       <input
         type="text"
         id="search-input"
-        class="search-form__input"
+        class="flex-1 border-none py-[1.125rem] px-6 font-inherit text-lg text-very-dark-gray bg-white cursor-pointer outline-none placeholder:text-dark-gray placeholder:text-[0.95rem] md:placeholder:text-lg focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-very-dark-gray"
         placeholder="Search for any IP address or domain"
         aria-describedby="error-message"
         autocomplete="off"
       />
-      <button type="submit" class="search-form__button" aria-label="Search IP or domain">
-        <img src="./src/assets/images/icon-arrow.svg" alt="" />
+      <button
+        type="submit"
+        class="bg-black hover:bg-[hsl(0,0%,25%)] focus-visible:bg-[hsl(0,0%,25%)] border-none w-[58px] flex items-center justify-center cursor-pointer transition-colors duration-200"
+        aria-label="Search IP or domain"
+      >
+        <img src="./src/images/icon-arrow.svg" alt="" />
       </button>
     </form>
 
-    <p id="error-message" class="error-message" role="alert" aria-live="polite"></p>
+    <p
+      id="error-message"
+      class="text-[#ffdddd] bg-[rgba(180,20,20,0.88)] text-sm font-medium max-w-[555px] mx-auto mt-2 rounded-lg transition-all duration-200 empty:p-0 not-empty:py-[0.45rem] not-empty:px-3"
+      role="alert"
+      aria-live="polite"
+    ></p>
   </header>
 
-  <main class="main-content">
-    <section class="info-card" aria-label="IP Address Details" aria-live="polite">
-      <div class="info-card__item">
-        <h2 class="info-card__label">IP Address</h2>
-        <p id="ip-display" class="info-card__value">Loading...</p>
+  <main class="relative flex-1 flex flex-col">
+    <section
+      class="bg-white rounded-[15px] shadow-2xl p-6 md:py-9 md:px-8 w-[calc(100%-3rem)] max-w-[1110px] absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[45%] md:-translate-y-1/2 z-[1000] flex flex-col md:flex-row md:items-stretch md:justify-between gap-5 md:gap-0 text-center md:text-left"
+      aria-label="IP Address Details"
+      aria-live="polite"
+    >
+      <div class="flex-1 md:pr-8">
+        <h2 class="text-dark-gray text-[0.65rem] md:text-xs font-bold uppercase tracking-[0.14em] mb-[0.45rem] md:mb-3">
+          IP Address
+        </h2>
+        <p id="ip-display" class="text-very-dark-gray text-xl md:text-[1.625rem] font-medium leading-[1.2] break-words">
+          Loading...
+        </p>
       </div>
 
-      <div class="info-card__divider" aria-hidden="true"></div>
+      <div class="hidden md:block w-px bg-[hsl(0,0%,85%)] self-stretch" aria-hidden="true"></div>
 
-      <div class="info-card__item">
-        <h2 class="info-card__label">Location</h2>
-        <p id="location-display" class="info-card__value">-</p>
+      <div class="flex-1 md:px-8">
+        <h2 class="text-dark-gray text-[0.65rem] md:text-xs font-bold uppercase tracking-[0.14em] mb-[0.45rem] md:mb-3">
+          Location
+        </h2>
+        <p id="location-display" class="text-very-dark-gray text-xl md:text-[1.625rem] font-medium leading-[1.2] break-words">
+          -
+        </p>
       </div>
 
-      <div class="info-card__divider" aria-hidden="true"></div>
+      <div class="hidden md:block w-px bg-[hsl(0,0%,85%)] self-stretch" aria-hidden="true"></div>
 
-      <div class="info-card__item">
-        <h2 class="info-card__label">Timezone</h2>
-        <p id="timezone-display" class="info-card__value">-</p>
+      <div class="flex-1 md:px-8">
+        <h2 class="text-dark-gray text-[0.65rem] md:text-xs font-bold uppercase tracking-[0.14em] mb-[0.45rem] md:mb-3">
+          Timezone
+        </h2>
+        <p id="timezone-display" class="text-very-dark-gray text-xl md:text-[1.625rem] font-medium leading-[1.2] break-words">
+          -
+        </p>
       </div>
 
-      <div class="info-card__divider" aria-hidden="true"></div>
+      <div class="hidden md:block w-px bg-[hsl(0,0%,85%)] self-stretch" aria-hidden="true"></div>
 
-      <div class="info-card__item">
-        <h2 class="info-card__label">ISP</h2>
-        <p id="isp-display" class="info-card__value">-</p>
+      <div class="flex-1 md:pl-8">
+        <h2 class="text-dark-gray text-[0.65rem] md:text-xs font-bold uppercase tracking-[0.14em] mb-[0.45rem] md:mb-3">
+          ISP
+        </h2>
+        <p id="isp-display" class="text-very-dark-gray text-xl md:text-[1.625rem] font-medium leading-[1.2] break-words">
+          -
+        </p>
       </div>
     </section>
 
-    <div id="map" class="map-container" aria-label="Interactive Location Map"></div>
+    <div
+      id="map"
+      class="flex-1 w-full min-h-[calc(100vh-300px)] md:min-h-[calc(100vh-280px)] z-[1]"
+      aria-label="Interactive Location Map"
+    ></div>
   </main>
 
-  <footer class="attribution">
-    Challenge by
-    <a href="https://frontendmentor.io" target="_blank" rel="noopener noreferrer">
+  <footer class="text-[11px] text-center p-2 bg-white text-very-dark-gray z-[1000]">
+    
+    <a
+      href="https://frontendmentor.io"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-[hsl(228,45%,44%)] no-underline hover:underline"
+    >
       Frontend Mentor
-    </a>. Coded by <a href="#">Your Name Here</a>.
+    </a>. Designed by <a href="#" class="text-[hsl(228,45%,44%)] no-underline hover:underline">Charles Asare</a>.
   </footer>
 </body>
 </html>
