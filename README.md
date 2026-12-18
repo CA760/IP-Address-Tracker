@@ -1,109 +1,130 @@
-# Frontend Mentor - IP address tracker
+# IP Address Tracker
 
-![Design preview for the IP address tracker coding challenge](./design/desktop-preview.jpg)
+A responsive web application that detects a user's IP address on initial load and allows searching for any IPv4 address, IPv6 address, or domain name to view its geographic location, UTC timezone, ISP, and coordinates on an interactive map.
 
-## Welcome! 👋
+# Table of Contents
 
-Thanks for checking out this front-end coding challenge.
+• Features
+• Tech Stack
+• Project Structure
+• Setup & Installation
+• Available Scripts
+• How It Works
+• Additional Notes & Troubleshooting
+• Project Reflection
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+### Features
 
-## The challenge
+• Automatic IP Detection: Automatically detects and maps the visitor's current public IP address on initial page load.
+• IPv4, IPv6 & Domain Search: Resolves IPv4 addresses (e.g., 8.8.8.8), IPv6 addresses (e.g., 2001:4860:4860::8888), domain names (e.g., github.com), and full URLs.
+• Regex-Free Input Validation: Validates IP addresses and domain names using the native URL API, string parsing, and ASCII character code checks before making API calls.
+• Interactive Mapping: Uses LeafletJS and OpenStreetMap tiles with a custom SVG location marker and bottom-left zoom controls.
+• Responsive Design: Mobile-first layout styled with Tailwind CSS v4, featuring an overlapping details card and smart mobile camera offset so the floating card does not obscure the map pin.
+• Accessible UI: Includes semantic HTML5 landmarks, screen-reader labels (sr-only), aria-live status regions for dynamic updates and error alerts, and visible keyboard focus/hover states.
 
-Your challenge is to build out this IP Address Tracker app and get it looking as close to the design as possible. To get the IP Address locations, you'll be using the [IP Geolocation API by IPify](https://geo.ipify.org/). To generate the map, we recommend using [LeafletJS](https://leafletjs.com/).
+### Tech Stack
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+• Markup & Styling: Semantic HTML5, Tailwind CSS v4 (@tailwindcss/vite), Google Fonts (Rubik)
+• Language: TypeScript (strict mode)
+• Build Tool: Vite
+• Mapping: LeafletJS & OpenStreetMap
+• Geolocation Data: IP Geolocation API by IPify
 
-Your users should be able to:
+### Project Structure
 
-- View the optimal layout for each page depending on their device's screen size
-- See hover states for all interactive elements on the page
-- See their own IP address on the map on the initial page load
-- Search for any IP addresses or domains and see the key information and location
+ip-address-tracker/
+├── design/                     # Reference design mockups (desktop & mobile)
+├── src/
+│   ├── images/                 # App icons and responsive header backgrounds
+│   │   ├── favicon-32x32.png
+│   │   ├── icon-arrow.svg
+│   │   ├── icon-location.svg
+│   │   ├── pattern-bg-desktop.png
+│   │   └── pattern-bg-mobile.png
+│   ├── api.ts                  # IPify API client & regex-free input validation
+│   ├── main.ts                 # DOM event listeners & UI state rendering
+│   ├── map.ts                  # LeafletJS map initialization & marker updates
+│   ├── style.css               # Tailwind CSS v4 import & custom theme tokens
+│   ├── types.ts                # TypeScript interfaces for IPify responses
+│   └── vite-env.d.ts           # Vite client & static asset type declarations
+├── .env                        # Local environment variables (ignored by Git)
+├── .env.example                # Environment variable template
+├── .gitignore                  # Ignored files and folders
+├── index.html                  # HTML entry point
+├── package.json                # Dependencies and npm scripts
+├── README.md                   # Project documentation
+├── tsconfig.json               # TypeScript compiler options
+└── vite.config.ts              # Vite bundler & Tailwind plugin configuration
 
----
 
-⚠️ **IMPORTANT** ⚠️: To use the IP Geolocation API by IPify, you'll need to sign up for a free account. You won't need to add any cards details to do this and it's a very quick process. This will generate an API Key for you. Usually, you would be able to restrict your API Key to a specific URL (your own domain). This makes sure that other people can't use your API Key on their own websites. IPify doesn't have this feature, but because you aren't adding your card details, this isn't an issue. **So be sure to only sign up for the free account and DO NOT enter any card details**.
 
-For the mapping API, we recommend using [LeafletJS](https://leafletjs.com/). It's free to use and doesn't require an API Key. If you decide to use another API, like Google Maps or Mapbox, be sure to secure your API Key. Here are guides for both Google Maps and Mapbox, be sure to read through them thoroughly:
+### Setup & Installation
 
-- [API Key best practices from Google Developers](https://developers.google.com/maps/api-key-best-practices)
-- [How to use Mapbox securely](https://docs.mapbox.com/help/troubleshooting/how-to-use-mapbox-securely/)
 
-Exposing your API Key publicly can lead to other people using it to make requests for their own application if the proper precautions aren't in place. Please be sure you read the guides thoroughly and follow their recommendations.
+1. Prerequisites
 
-**We don't take any responsibility if you expose your API Key while completing the challenge and have not secured it.**
+• Node.js (v18 or higher) and npm installed.
+• A free IP Geolocation API Key from geo.ipify.org.
 
----
+2. Install Dependencies
 
-Want some support on the challenge? [Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+Navigate to the project directory and install all required packages:
+bash
+cd ip-address-tracker
+npm install
+Use code with caution.
 
-## Where to find everything
+3. Configure Environment Variables
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+Create a .env file in the root directory of the project (next to package.json) and add your IPify API key using the VITE_ prefix:
+env
+VITE_IPIFY_API_KEY=your_actual_ipify_api_key_here
+Use code with caution.
+Note: Do not add spaces around = and do not commit .env to version control.
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+4. Run the Development Server
 
-If you would like the design files (we provide Sketch & Figma versions) to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+Start the local Vite server:
+bash
+npm run dev
+Use code with caution.
+Open the local URL displayed in your terminal (usually http://localhost:5173/) in your browser.
 
-You will find all the required assets in the `/images` folder. The assets are already optimized.
+### Available Scripts
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
 
-## Building your project
+### Command	Description
+npm run dev
+	Starts the local Vite development server with hot module replacement.
+npx tsc
+	Runs TypeScript type-checking across src/ without emitting files.
+npm run build
+	Type-checks the project and generates a static production bundle in dist/.
+npm run preview
+	Serves the compiled dist/ folder locally to test the production build.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+### How It Works
 
-## Deploying your project
+1. Initial Load (src/main.ts -> src/api.ts): When the page finishes loading, handleSearch() calls fetchIpGeolocation() without a query parameter. IPify resolves the caller's public IP address and returns location metadata.
+2. Input Parsing & Validation (src/api.ts):
+	• extractHostname() normalizes user input by stripping protocols (http://, https://) and paths via the native URL constructor.
+	• classifyQuery() checks whether the cleaned hostname is a valid IPv4, IPv6, or domain name using string splitting and ASCII character codes (charCodeAt).
+	• Invalid inputs trigger an inline accessible alert message without making an API request.
+3. Map & Card Rendering (src/main.ts & src/map.ts):
+	• Valid responses populate the four summary fields (IP Address, Location, Timezone, ISP).
+	• LocationMap.updateLocation() recenters the Leaflet map to [lat, lng] and moves the custom SVG pin (icon-location.svg). On screens narrower than 768px, the map center shifts slightly upward so the overlapping summary card does not cover the pin.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+### Additional Notes & Troubleshooting
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+• Ad Blockers & Tracking Protection: Browser extensions (uBlock Origin, AdBlock, Privacy Badger) and built-in shields (Brave Shields, Firefox Enhanced Tracking Protection) frequently block requests to geo.ipify.org, causing Failed to fetch errors or leaving the status on "Loading...". Pause ad blockers on localhost while developing.
+• Environment Variable Reloading: Vite reads .env only when the dev server starts. If you create or edit .env, restart Vite (r + Enter in the terminal or stop and re-run npm run dev).
+• Static & Serverless Architecture: Running npm run build outputs self-contained static files (HTML, CSS, JS, and bundled images) in dist/ that can be hosted on any static hosting provider (such as Netlify, Vercel, or GitHub Pages).
+• API Key Security in Production: Because Vite embeds VITE_* variables into client-side bundles at build time, consider routing requests through a lightweight serverless proxy function (e.g., /api/ip on Netlify or Vercel) if you plan to deploy publicly with a paid IPify plan.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://medium.com/frontend-mentor/frontend-mentor-trusted-hosting-providers-bf000dfebe).
+# Project Reflection
 
-## Create a custom `README.md`
-
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
-
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
-
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
-
-## Submitting your solution
-
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://medium.com/frontend-mentor/a-complete-guide-to-submitting-solutions-on-frontend-mentor-ac6384162248) for tips on how to do this.
-
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
-
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Tweet [@frontendmentor](https://twitter.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in the tweet. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on other social channels like LinkedIn.
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
-
-The more specific you are with your questions, the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+Building the IP Address Tracker challenged me to integrate two external services—the IPify Geolocation API and LeafletJS—into a responsive, type-safe web application using TypeScript, Vite, and Tailwind CSS. I approached the project by separating concerns into dedicated TypeScript modules (api.ts, map.ts, types.ts, and main.ts) so that network requests, map rendering, and DOM updates remained independent and maintainable.
+Several technical challenges emerged during development. First, configuring TypeScript for Vite required aligning tsconfig.json with "moduleResolution": "bundler" and adding custom module declarations in vite-env.d.ts so static SVG and PNG assets could be imported cleanly as ES modules. Second, validating IPv4 addresses, IPv6 addresses, and domain names without relying on complex regular expressions required careful edge-case handling. I solved this by combining the native URL constructor to strip protocols and paths with deterministic string-splitting and ASCII character-code checks (charCodeAt). Finally, browser ad blockers initially blocked requests to geo.ipify.org during local testing, and the overlapping summary card obscured the Leaflet map pin on smaller screens. Diagnosing network requests in DevTools resolved the blocking issue, while adding a slight latitude offset on mobile viewports kept the location marker visible beneath the floating card.
+For future improvements, I would introduce a lightweight serverless proxy endpoint (/api/ip) on Netlify or Vercel to keep the IPify API key completely hidden from client-side bundles in production, add loading indicators during network requests, and write unit tests with Vitest for the input validation helpers.
